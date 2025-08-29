@@ -1,0 +1,30 @@
+<html>
+	<head>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+		<script>
+		  document.addEventListener("DOMContentLoaded", function() {
+		    const boton = document.getElementById("miboton");
+		    boton.addEventListener("click", function() {
+		      alert("¡Botón presionado!");
+		    });
+		  });
+		</script>
+	</head>
+	<body>
+		<h1>Licencias</h1>
+		<table class="table">
+		    <tr><th>id</th><th>Fecha Inicio</th><th>Fecha Hasta</th></tr>
+		    <tr th:each="ll : ${licencias}">
+		      <td th:text="${ll.getId()}"></td>
+		      <td th:text="${ll.getFechaInicio()}"></td>
+		      <td th:text="${ll.getFechaHasta()}"></td>
+		    </tr>
+		</table>
+		<a th:href="@{/licencias/personas/nuevo}" class="btn btn-primary">Nueva Licencia</a>
+		<button id="miboton" type="button" class="btn btn-primary">Aceptar</button>
+	</body>
+	<footer>
+		
+	</footer>
+</html>
